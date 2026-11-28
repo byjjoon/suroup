@@ -1,34 +1,93 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"/>
-    <title>OAuth2</title>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>OAuth2</title>
+	<!--
+		예전에는 Bootstrap을 jsdelivr CDN에서 불러왔다. 인터넷이 끊기면 로그인 폼이
+		깨지고, CDN이 침해되면 비밀번호를 입력하는 이 페이지에 임의 코드가 주입될 수
+		있었다(SRI도 없었다). 폼 하나에 프레임워크가 필요하지 않으므로 외부 의존을
+		없애고 필요한 스타일만 여기에 둔다.
+	-->
+	<style>
+		:root { color-scheme: light dark; }
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			padding: 2rem 1rem;
+			font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+			line-height: 1.5;
+			color: #1f2328;
+			background: #f6f8fa;
+		}
+		main {
+			max-width: 26rem;
+			margin: 0 auto;
+			padding: 1.75rem;
+			background: #fff;
+			border: 1px solid #d0d7de;
+			border-radius: 8px;
+		}
+		h1 { margin: 0 0 1.25rem; font-size: 1.25rem; }
+		label { display: block; margin-bottom: .35rem; font-weight: 600; font-size: .875rem; }
+		input[type="email"], input[type="password"], input[type="text"] {
+			display: block;
+			width: 100%;
+			padding: .5rem .75rem;
+			font-size: 1rem;
+			font-family: inherit;
+			color: inherit;
+			background: #fff;
+			border: 1px solid #d0d7de;
+			border-radius: 6px;
+		}
+		input:focus-visible { outline: 2px solid #0969da; outline-offset: -1px; border-color: #0969da; }
+		.field { margin-bottom: 1rem; }
+		.hint { margin: .35rem 0 0; font-size: .8125rem; color: #59636e; }
+		.hidden { display: none; }
+		button {
+			width: 100%;
+			padding: .55rem 1rem;
+			font-size: 1rem;
+			font-family: inherit;
+			font-weight: 600;
+			color: #fff;
+			background: #1f883d;
+			border: 1px solid rgba(31, 35, 40, .15);
+			border-radius: 6px;
+			cursor: pointer;
+		}
+		button:hover { background: #1a7f37; }
+		@media (prefers-color-scheme: dark) {
+			body { color: #e6edf3; background: #0d1117; }
+			main { background: #151b23; border-color: #3d444d; }
+			input[type="email"], input[type="password"], input[type="text"] {
+				background: #0d1117; border-color: #3d444d; color: inherit;
+			}
+			.hint { color: #9198a1; }
+		}
+	</style>
 </head>
 <body>
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-lg-3"></div>
-        <div class="col-lg-6">
-            <h2>OAuth2</h2>
-            <form action="/oauth/auth">
-                <div class="form-group">
-                    <label for="email">account_email: </label>
-                    <input type="email" class="form-control" placeholder="example@gmail.com"
-                           name="email" id="email"/>
-                    <p class="help-block">Enter the email address</p>
-                </div>
-                 <div class="form-group">
-                    <label for="name">account_pass: </label>
-                    <input type="password" name="name" id="name" class="form-control" />
-                </div>
-                <div class="form-group" style="display: none;">
-                    <label for="expires_in">Token expiry (in seconds): </label>
-                    <input type="text" class="form-control" value="3600" name="expires_in" id="expires_in"/>
-                </div>
-                <input type="submit" value="Authorize"/>
-            </form>
-        </div>
-        <div class="col-lg-3"></div>
-    </div>
-</div>
+<main>
+	<h1>OAuth2</h1>
+	<form action="/oauth/auth" method="post">
+		<div class="field">
+			<label for="email">account_email</label>
+			<input type="email" name="email" id="email" placeholder="example@gmail.com" autocomplete="username" required/>
+			<p class="hint">Enter the email address</p>
+		</div>
+		<div class="field">
+			<label for="name">account_pass</label>
+			<input type="password" name="name" id="name" autocomplete="current-password" required/>
+		</div>
+		<div class="field hidden">
+			<label for="expires_in">Token expiry (in seconds)</label>
+			<input type="text" name="expires_in" id="expires_in" value="3600"/>
+		</div>
+		<button type="submit">Authorize</button>
+	</form>
+</main>
 </body>
 </html>

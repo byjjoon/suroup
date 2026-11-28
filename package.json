@@ -1,4 +1,12 @@
 {
+  "name": "suroup",
+  "version": "0.2.1",
+  "private": true,
+  "description": "RS485(EW11) ↔ SmartThings 연동 프로그램",
+  "scripts": {
+    "start": "pm2 start pm2.json",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
   "dependencies": {
     "body-parser": "^1.19.0",
     "dotenv": "^8.0.0",
@@ -8,6 +16,6 @@
     "lodash": "^4.17.21",
     "randomstring": "^1.1.5",
     "st-schema": "^1.1.2",
-    "underscore": "^1.9.1"
+    "uuid": "^9.0.1"
   }
 }

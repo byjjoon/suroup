@@ -69,7 +69,7 @@ typings/
 .yarn-integrity
 
 # dotenv environment variables file
-#.env
+.env
 #.env.test
 
 # parcel-bundler cache (https://parceljs.org/)
@@ -106,3 +106,8 @@ dist
 STInfo
 config/
 
+
+# 실행 중 자동 생성되는 파일
+oAuth.json
+tokens.json
+sessions.json

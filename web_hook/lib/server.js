@@ -1,8 +1,9 @@
-require('dotenv').config();
+require('dotenv').config({ path: __dirname + '/../../.env' });
 require('./global.js');
 require('./suroup.js');
 
 const { connector } = require('./connector');
+const tokenStore = require('./tokenStore');
 const express = require('express');
 const bodyParser = require('body-parser');
 
@@ -21,14 +22,16 @@ class Webhook {
 			.post('/', (req, res) => {
 				if(this.isValidToken(req.body.authentication)) {
 					connector.handleHttpCallback(req, res)
+				} else {
+					res.status(401).end();
 				}
 			});
 	}
 	isValidToken(authentication) {
-		return authentication && authentication.token && authentication.token.length > 0
+		return !!(authentication && authentication.token && tokenStore.isValid(authentication.token));
 	}
 	launch() {
-		const port = process.env && process.env.PORT || 3000;
+		const port = 3000; // must match index.js's proxy target for '/'
 		const hostname = this.config && this.config.hostname || 'localhost';
 		this.expressApp.listen(port, hostname, (err) => {
 			if (err) {
